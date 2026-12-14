@@ -1,5 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Video Cropper</title>
+<link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120811">
 <style>
   /* follow the system light/dark setting; controls use the native theme */
   :root { color-scheme: light dark;
@@ -7,7 +8,7 @@
   @media (prefers-color-scheme: dark) {
     :root { --bg:#222; --fg:#ddd; --bar:#111; --ok:#9c9; --err:#f88; }
   }
-  body { margin:0; font:14px system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  body { margin:0; font:14px var(--cgs-font); background:var(--bg); color:var(--fg); }
   #bar { padding:8px 12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--bar); }
   button { font:inherit; padding:5px 12px; }
   input[type=number] { width:64px; font:inherit; }
