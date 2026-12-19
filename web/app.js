@@ -142,7 +142,7 @@ async function load(file, handle) {
   }
   status(''); setBusy(false);
   stage.hidden = false; $('rot').textContent = '';
-  r = {x:200, y:0, w:W - 400, h:H};   // default: crop=iw-400:ih, centred
+  r = {x:200, y:0, w:W - 400, h:H};   // default: crop=iw-400:ih, centered
   if (r.w < 2) r = {x:0, y:0, w:W, h:H};
   f = 1; zoom = null; applyZoom(); msg(file.name);
 }
@@ -203,7 +203,7 @@ $('save').onclick = async () => {
     if (writable) { try { await writable.abort(); } catch {} }
     if (handle && handle.remove) { try { await handle.remove(); } catch {} }   // drop partial file
     document.title = 'Video Cropper';
-    if (e instanceof E.ConversionCanceledError) status('fail', 'Render cancelled.');
+    if (e instanceof E.ConversionCanceledError) status('fail', 'Render canceled.');
     else status('fail', '✗ Failed:\n' + (e && e.message || e));
   } finally {
     job = null; $('cancel').hidden = true; setBusy(false);

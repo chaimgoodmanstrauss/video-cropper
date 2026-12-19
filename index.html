@@ -1,5 +1,16 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Video Cropper</title>
+<!-- og:begin (link previews; written by claude-code-sessions/og-tags.py, edit there) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chaim Goodman-Strauss">
+<meta property="og:title" content="Video Cropper">
+<meta property="og:description" content="Crop, rotate, shrink and mute videos. Runs entirely in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://chaimgoodmanstrauss.com/videocropper/">
+<meta property="og:image" content="https://chaimgoodmanstrauss.com/icons/crop.jpg?v=a8d82e0d">
+<meta property="og:image:alt" content="Video Cropper">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Crop, rotate, shrink and mute videos. Runs entirely in your browser; nothing is uploaded.">
+<!-- og:end -->
 <link rel="stylesheet" href="https://chaimgoodmanstrauss.com/cgs-ui.css?v=2026120811">
 <style>
   /* follow the system light/dark setting; controls use the native theme */
@@ -200,7 +211,7 @@ $('file').onchange = async () => {
     W = img.naturalWidth; H = img.naturalHeight;
     stage.hidden = false; $('rot').textContent = '';
     for (const b of ['save','cw','ccw']) $(b).disabled = false;
-    r = {x:200, y:0, w:W - 400, h:H};   // default: crop=iw-400:ih, centred
+    r = {x:200, y:0, w:W - 400, h:H};   // default: crop=iw-400:ih, centered
     if (r.w < 2) r = {x:0, y:0, w:W, h:H};
     f = 1; zoom = null; applyZoom(); msg(j.src);
   };
@@ -236,7 +247,7 @@ $('save').onclick = async () => {
   }, 400);
   try {
     const j = await post('/save', {...r, ...outSize(), mute: $('mute').checked});
-    if (j.aborted) status('fail', 'Render cancelled.');
+    if (j.aborted) status('fail', 'Render canceled.');
     else if (j.cancelled) status('');
     else if (j.error) status('fail', '✗ ffmpeg failed:\n' + j.error);
     else { status('done', `✓ Saved: ${j.out}   (${j.filter})`); document.title = '✓ Saved – Video Cropper'; return; }
