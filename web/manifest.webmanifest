@@ -8,7 +8,7 @@
   "background_color": "#2b2b2b",
   "theme_color": "#2b2b2b",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "/icons/touch/crop-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/touch/crop-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }
